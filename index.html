@@ -48,6 +48,9 @@
       measurementId: "G-DMBL79MXTR"
     };
 
+    const STAFF_PIN = "1234";
+    const PIN_STORAGE_KEY = "bonibon_staff_unlocked_v1";
+
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
@@ -154,6 +157,17 @@
       }, []);
 
       const [activeRole, setActiveRole] = useState("musteri");
+      const [staffUnlocked, setStaffUnlocked] = useState(() => {
+        try {
+          return sessionStorage.getItem(PIN_STORAGE_KEY) === "1";
+        } catch (_) {
+          return false;
+        }
+      });
+      const [pinModalRole, setPinModalRole] = useState(null);
+      const [pinInput, setPinInput] = useState("");
+      const [pinError, setPinError] = useState("");
+
       const [tableNo, setTableNo] = useState(initialTable);
       const [menuItems, setMenuItems] = useState([]);
       const [orders, setOrders] = useState([]);
@@ -227,6 +241,43 @@
         }
         setKnownPendingIds(pendingIds);
       }, [orders, soundEnabled]);
+
+      const handleRoleSelect = (role) => {
+        if (role === "musteri" || staffUnlocked) {
+          setActiveRole(role);
+          return;
+        }
+        setPinModalRole(role);
+        setPinInput("");
+        setPinError("");
+      };
+
+      const handlePinSubmit = (e) => {
+        e.preventDefault();
+        if (pinInput.trim() === STAFF_PIN) {
+          setStaffUnlocked(true);
+          try {
+            sessionStorage.setItem(PIN_STORAGE_KEY, "1");
+          } catch (_) {}
+          const targetRole = pinModalRole || "mutfak";
+          setPinModalRole(null);
+          setPinInput("");
+          setPinError("");
+          setActiveRole(targetRole);
+        } else {
+          setPinError("Hatalı PIN kodu. Tekrar dene.");
+        }
+      };
+
+      const lockStaffTabs = () => {
+        setStaffUnlocked(false);
+        try {
+          sessionStorage.removeItem(PIN_STORAGE_KEY);
+        } catch (_) {}
+        if (activeRole !== "musteri") {
+          setActiveRole("musteri");
+        }
+      };
 
       const seedDefaultMenu = async () => {
         for (const item of DEFAULT_MENU) {
@@ -421,43 +472,54 @@
                 </div>
               </div>
 
-              <nav className="flex items-center bg-[#26130b] p-1 rounded-xl border border-amber-800/40">
-                <button
-                  onClick={() => setActiveRole("musteri")}
-                  className={`px-3.5 py-1.5 rounded-lg text-sm font-semibold transition ${
-                    activeRole === "musteri"
-                      ? "bg-amber-400 text-[#2b1810]"
-                      : "text-amber-100 hover:bg-white/10"
-                  }`}
-                >
-                  Müşteri Menüsü
-                </button>
-                <button
-                  onClick={() => setActiveRole("mutfak")}
-                  className={`px-3.5 py-1.5 rounded-lg text-sm font-semibold transition flex items-center gap-1.5 ${
-                    activeRole === "mutfak"
-                      ? "bg-amber-400 text-[#2b1810]"
-                      : "text-amber-100 hover:bg-white/10"
-                  }`}
-                >
-                  Mutfak
-                  {activeKitchenOrders.length > 0 && (
-                    <span className="px-1.5 py-0.2 rounded-full text-xs bg-rose-500 text-white font-bold">
-                      {activeKitchenOrders.length}
-                    </span>
-                  )}
-                </button>
-                <button
-                  onClick={() => setActiveRole("kasa")}
-                  className={`px-3.5 py-1.5 rounded-lg text-sm font-semibold transition ${
-                    activeRole === "kasa"
-                      ? "bg-amber-400 text-[#2b1810]"
-                      : "text-amber-100 hover:bg-white/10"
-                  }`}
-                >
-                  Kasa &amp; Menü
-                </button>
-              </nav>
+              <div className="flex items-center gap-2">
+                <nav className="flex items-center bg-[#26130b] p-1 rounded-xl border border-amber-800/40">
+                  <button
+                    onClick={() => handleRoleSelect("musteri")}
+                    className={`px-3.5 py-1.5 rounded-lg text-sm font-semibold transition ${
+                      activeRole === "musteri"
+                        ? "bg-amber-400 text-[#2b1810]"
+                        : "text-amber-100 hover:bg-white/10"
+                    }`}
+                  >
+                    Müşteri Menüsü
+                  </button>
+                  <button
+                    onClick={() => handleRoleSelect("mutfak")}
+                    className={`px-3.5 py-1.5 rounded-lg text-sm font-semibold transition flex items-center gap-1.5 ${
+                      activeRole === "mutfak"
+                        ? "bg-amber-400 text-[#2b1810]"
+                        : "text-amber-100 hover:bg-white/10"
+                    }`}
+                  >
+                    <span>{staffUnlocked ? "Mutfak" : "🔒 Mutfak"}</span>
+                    {activeKitchenOrders.length > 0 && (
+                      <span className="px-1.5 py-0.2 rounded-full text-xs bg-rose-500 text-white font-bold">
+                        {activeKitchenOrders.length}
+                      </span>
+                    )}
+                  </button>
+                  <button
+                    onClick={() => handleRoleSelect("kasa")}
+                    className={`px-3.5 py-1.5 rounded-lg text-sm font-semibold transition ${
+                      activeRole === "kasa"
+                        ? "bg-amber-400 text-[#2b1810]"
+                        : "text-amber-100 hover:bg-white/10"
+                    }`}
+                  >
+                    {staffUnlocked ? "Kasa & Menü" : "🔒 Kasa & Menü"}
+                  </button>
+                </nav>
+
+                {staffUnlocked && (
+                  <button
+                    onClick={lockStaffTabs}
+                    className="px-3 py-2 rounded-xl bg-rose-600/90 hover:bg-rose-600 text-white text-xs font-bold transition"
+                  >
+                    Kilitle
+                  </button>
+                )}
+              </div>
             </div>
           </header>
 
@@ -713,7 +775,7 @@
             </main>
           )}
 
-          {activeRole === "mutfak" && (
+          {activeRole === "mutfak" && staffUnlocked && (
             <main className="max-w-7xl w-full mx-auto px-4 py-6 space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-amber-900/10 shadow-sm">
                 <div>
@@ -805,7 +867,7 @@
             </main>
           )}
 
-          {activeRole === "kasa" && (
+          {activeRole === "kasa" && staffUnlocked && (
             <main className="max-w-7xl w-full mx-auto px-4 py-6 space-y-8">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="bg-white rounded-2xl p-5 border border-amber-900/10 shadow-sm">
@@ -972,6 +1034,61 @@
                 </div>
               </section>
             </main>
+          )}
+
+          {pinModalRole && (
+            <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+              <form
+                onSubmit={handlePinSubmit}
+                className="bg-white rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-xl"
+              >
+                <div className="flex items-center justify-between border-b border-stone-100 pb-3">
+                  <div>
+                    <h3 className="font-display text-lg font-bold">Personel PIN Girişi</h3>
+                    <p className="text-xs text-stone-500">
+                      {pinModalRole === "mutfak" ? "Mutfak Ekranı" : "Kasa & Menü Paneli"} için PIN girin
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPinModalRole(null);
+                      setPinInput("");
+                      setPinError("");
+                    }}
+                    className="text-stone-400 hover:text-stone-700 font-bold text-lg px-2"
+                  >
+                    ✕
+                  </button>
+                </div>
+
+                <div>
+                  <input
+                    type="password"
+                    inputMode="numeric"
+                    autoFocus
+                    required
+                    value={pinInput}
+                    onChange={(e) => {
+                      setPinInput(e.target.value);
+                      setPinError("");
+                    }}
+                    placeholder="PIN kodu (Varsayılan: 1234)"
+                    className="w-full rounded-xl border border-stone-300 px-3 py-2.5 text-sm font-bold tracking-widest focus:outline-none focus:border-amber-600"
+                  />
+                  {pinError && (
+                    <p className="text-xs font-semibold text-rose-600 mt-1.5">{pinError}</p>
+                  )}
+                </div>
+
+                <button
+                  type="submit"
+                  className="w-full py-2.5 rounded-xl bg-[#3a1f14] hover:bg-[#4e2b1c] text-amber-200 font-bold text-sm transition"
+                >
+                  Giriş Yap
+                </button>
+              </form>
+            </div>
           )}
 
           {customizingItem && (
