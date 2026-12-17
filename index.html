@@ -150,10 +150,14 @@
     }
 
     function App() {
-      const initialTable = useMemo(() => {
+      const { initialTable, isStaffPanelAllowed } = useMemo(() => {
         const params = new URLSearchParams(window.location.search);
         const m = parseInt(params.get("masa") || "1", 10);
-        return Number.isFinite(m) && m > 0 ? m : 1;
+        const panelParam = (params.get("panel") || "").toLowerCase();
+        return {
+          initialTable: Number.isFinite(m) && m > 0 ? m : 1,
+          isStaffPanelAllowed: panelParam === "personel"
+        };
       }, []);
 
       const [activeRole, setActiveRole] = useState("musteri");
@@ -188,6 +192,12 @@
 
       const [soundEnabled, setSoundEnabled] = useState(true);
       const [knownPendingIds, setKnownPendingIds] = useState(null);
+
+      useEffect(() => {
+        if (!isStaffPanelAllowed && activeRole !== "musteri") {
+          setActiveRole("musteri");
+        }
+      }, [isStaffPanelAllowed, activeRole]);
 
       useEffect(() => {
         const unsubMenu = onSnapshot(
@@ -243,7 +253,14 @@
       }, [orders, soundEnabled]);
 
       const handleRoleSelect = (role) => {
-        if (role === "musteri" || staffUnlocked) {
+        if (role === "musteri") {
+          setActiveRole("musteri");
+          return;
+        }
+        if (!isStaffPanelAllowed) {
+          return;
+        }
+        if (staffUnlocked) {
           setActiveRole(role);
           return;
         }
@@ -468,58 +485,62 @@
                   <h1 className="font-display text-lg sm:text-xl font-bold leading-tight">
                     Bonibon Waffle &amp; Cafe
                   </h1>
-                  <p className="text-xs text-amber-200/80">Canlı QR Sipariş · Mutfak · Kasa</p>
+                  <p className="text-xs text-amber-200/80">
+                    {isStaffPanelAllowed ? "Personel Paneli · Mutfak & Kasa" : "Dijital Menü & Sipariş"}
+                  </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-2">
-                <nav className="flex items-center bg-[#26130b] p-1 rounded-xl border border-amber-800/40">
-                  <button
-                    onClick={() => handleRoleSelect("musteri")}
-                    className={`px-3.5 py-1.5 rounded-lg text-sm font-semibold transition ${
-                      activeRole === "musteri"
-                        ? "bg-amber-400 text-[#2b1810]"
-                        : "text-amber-100 hover:bg-white/10"
-                    }`}
-                  >
-                    Müşteri Menüsü
-                  </button>
-                  <button
-                    onClick={() => handleRoleSelect("mutfak")}
-                    className={`px-3.5 py-1.5 rounded-lg text-sm font-semibold transition flex items-center gap-1.5 ${
-                      activeRole === "mutfak"
-                        ? "bg-amber-400 text-[#2b1810]"
-                        : "text-amber-100 hover:bg-white/10"
-                    }`}
-                  >
-                    <span>{staffUnlocked ? "Mutfak" : "🔒 Mutfak"}</span>
-                    {activeKitchenOrders.length > 0 && (
-                      <span className="px-1.5 py-0.2 rounded-full text-xs bg-rose-500 text-white font-bold">
-                        {activeKitchenOrders.length}
-                      </span>
-                    )}
-                  </button>
-                  <button
-                    onClick={() => handleRoleSelect("kasa")}
-                    className={`px-3.5 py-1.5 rounded-lg text-sm font-semibold transition ${
-                      activeRole === "kasa"
-                        ? "bg-amber-400 text-[#2b1810]"
-                        : "text-amber-100 hover:bg-white/10"
-                    }`}
-                  >
-                    {staffUnlocked ? "Kasa & Menü" : "🔒 Kasa & Menü"}
-                  </button>
-                </nav>
+              {isStaffPanelAllowed && (
+                <div className="flex items-center gap-2">
+                  <nav className="flex items-center bg-[#26130b] p-1 rounded-xl border border-amber-800/40">
+                    <button
+                      onClick={() => handleRoleSelect("musteri")}
+                      className={`px-3.5 py-1.5 rounded-lg text-sm font-semibold transition ${
+                        activeRole === "musteri"
+                          ? "bg-amber-400 text-[#2b1810]"
+                          : "text-amber-100 hover:bg-white/10"
+                      }`}
+                    >
+                      Müşteri Menüsü
+                    </button>
+                    <button
+                      onClick={() => handleRoleSelect("mutfak")}
+                      className={`px-3.5 py-1.5 rounded-lg text-sm font-semibold transition flex items-center gap-1.5 ${
+                        activeRole === "mutfak"
+                          ? "bg-amber-400 text-[#2b1810]"
+                          : "text-amber-100 hover:bg-white/10"
+                      }`}
+                    >
+                      <span>{staffUnlocked ? "Mutfak" : "🔒 Mutfak"}</span>
+                      {activeKitchenOrders.length > 0 && (
+                        <span className="px-1.5 py-0.2 rounded-full text-xs bg-rose-500 text-white font-bold">
+                          {activeKitchenOrders.length}
+                        </span>
+                      )}
+                    </button>
+                    <button
+                      onClick={() => handleRoleSelect("kasa")}
+                      className={`px-3.5 py-1.5 rounded-lg text-sm font-semibold transition ${
+                        activeRole === "kasa"
+                          ? "bg-amber-400 text-[#2b1810]"
+                          : "text-amber-100 hover:bg-white/10"
+                      }`}
+                    >
+                      {staffUnlocked ? "Kasa & Menü" : "🔒 Kasa & Menü"}
+                    </button>
+                  </nav>
 
-                {staffUnlocked && (
-                  <button
-                    onClick={lockStaffTabs}
-                    className="px-3 py-2 rounded-xl bg-rose-600/90 hover:bg-rose-600 text-white text-xs font-bold transition"
-                  >
-                    Kilitle
-                  </button>
-                )}
-              </div>
+                  {staffUnlocked && (
+                    <button
+                      onClick={lockStaffTabs}
+                      className="px-3 py-2 rounded-xl bg-rose-600/90 hover:bg-rose-600 text-white text-xs font-bold transition"
+                    >
+                      Kilitle
+                    </button>
+                  )}
+                </div>
+              )}
             </div>
           </header>
 
@@ -552,7 +573,7 @@
                     </select>
                   </div>
 
-                  {menuItems.length === 0 && (
+                  {isStaffPanelAllowed && menuItems.length === 0 && (
                     <button
                       onClick={seedDefaultMenu}
                       className="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold transition"
@@ -605,14 +626,16 @@
                 {menuItems.length === 0 ? (
                   <div className="bg-white rounded-2xl p-8 text-center border border-amber-900/10 space-y-3">
                     <p className="text-stone-600 text-sm">
-                      Veritabanında henüz menü ürünü görünmüyor. Hemen başlamak için örnek menüyü yükleyebilir veya <strong>Kasa &amp; Menü</strong> sekmesinden ürün ekleyebilirsin.
+                      Menü şu an hazırlanıyor veya henüz ürün eklenmedi.
                     </p>
-                    <button
-                      onClick={seedDefaultMenu}
-                      className="px-4 py-2 rounded-xl bg-[#3a1f14] text-amber-300 text-sm font-semibold"
-                    >
-                      Örnek Bonibon Menüsünü Yükle
-                    </button>
+                    {isStaffPanelAllowed && (
+                      <button
+                        onClick={seedDefaultMenu}
+                        className="px-4 py-2 rounded-xl bg-[#3a1f14] text-amber-300 text-sm font-semibold"
+                      >
+                        Örnek Bonibon Menüsünü Yükle
+                      </button>
+                    )}
                   </div>
                 ) : (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -775,7 +798,7 @@
             </main>
           )}
 
-          {activeRole === "mutfak" && staffUnlocked && (
+          {isStaffPanelAllowed && activeRole === "mutfak" && staffUnlocked && (
             <main className="max-w-7xl w-full mx-auto px-4 py-6 space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-amber-900/10 shadow-sm">
                 <div>
@@ -867,7 +890,7 @@
             </main>
           )}
 
-          {activeRole === "kasa" && staffUnlocked && (
+          {isStaffPanelAllowed && activeRole === "kasa" && staffUnlocked && (
             <main className="max-w-7xl w-full mx-auto px-4 py-6 space-y-8">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="bg-white rounded-2xl p-5 border border-amber-900/10 shadow-sm">
@@ -1036,7 +1059,7 @@
             </main>
           )}
 
-          {pinModalRole && (
+          {isStaffPanelAllowed && pinModalRole && (
             <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
               <form
                 onSubmit={handlePinSubmit}
