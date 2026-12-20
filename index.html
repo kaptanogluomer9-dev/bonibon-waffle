@@ -3,1210 +3,519 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bonibon Waffle &amp; Cafe — Menü</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>Bonibon Waffle — Menü, KDS ve Kasa</title>
   <style>
     :root {
-      --bg-outer: #23211e;
-      --paper-bg: #f6f1e6;
-      --paper-border: #d9ceb8;
-      --ink-main: #25221e;
-      --ink-muted: #756e63;
-      --accent-gold: #9e7838;
+      --bg: #f6f2ea;
+      --paper: #fffdf9;
+      --ink: #1e1b18;
+      --muted: #6c645b;
+      --line: #dfd7c8;
+      --accent: #7c3f1d;
+      --ok: #1f6f43;
+      --warn: #a62626;
+      --card-blue: #1d4ed8;
     }
+    * { box-sizing: border-box; }
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--bg-outer);
-      color: var(--ink-main);
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
     }
-    .font-editorial {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
     }
-    .menu-paper {
-      background-color: var(--paper-bg);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    .brand { font-weight: 800; letter-spacing: 0.4px; font-size: 1.1rem; }
+    .tabs { display: flex; gap: 8px; }
+    .tab-btn {
+      border: 1px solid var(--line);
+      background: transparent;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
     }
-    .menu-inner-frame {
-      border: 1px solid var(--paper-border);
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .hidden { display: none !important; }
+    main { max-width: 1120px; margin: 0 auto; padding: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
     }
-    .leader-line {
-      flex: 1;
-      border-bottom: 1px dotted #c4b8a2;
-      margin: 0 10px 5px 10px;
-      min-width: 18px;
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      border: 0;
+      border-radius: 8px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-weight: 600;
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn.secondary { background: #eae3d5; color: var(--ink); }
+    .btn.danger { background: var(--warn); color: #fff; }
+    .btn.ok { background: var(--ok); color: #fff; }
+    .btn.kart { background: var(--card-blue); color: #fff; }
+    .kasa-ozet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .ozet-kutu {
+      padding: 16px 18px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .ciro { font-size: 1.55rem; font-weight: 800; margin-top: 4px; }
+    .ciro.nakit { color: var(--ok); }
+    .ciro.kart { color: var(--card-blue); }
+    .adet-box { display: inline-flex; align-items: center; gap: 6px; }
+    .adet-box button {
+      width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--line);
+      background: var(--bg); font-weight: 700; cursor: pointer;
+    }
+    .odeme-satir {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .odeme-satir:last-child { border-bottom: 0; }
+    .rozet {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-left: 6px;
+    }
+    .rozet.nakit { background: #dcfce7; color: #166534; }
+    .rozet.kart { background: #dbeafe; color: #1e40af; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+    .odeme-butonlar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    select, input {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      font-size: 0.95rem;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
-  <div id="root" class="flex-1 flex flex-col"></div>
+<body>
+  <header>
+    <div class="brand">BONIBON WAFFLE</div>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="menu">Menü</button>
+      <button class="tab-btn hidden" id="tab-kds-btn" data-tab="kds">Mutfak (KDS)</button>
+      <button class="tab-btn hidden" id="tab-kasa-btn" data-tab="kasa">Kasa</button>
+    </div>
+  </header>
 
-  <script type="text/babel" data-type="module">
-    import React, { useState, useEffect, useMemo } from "https://esm.sh/react@19";
-    import { createRoot } from "https://esm.sh/react-dom@19/client";
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-    import {
-      getFirestore,
-      collection,
-      doc,
-      addDoc,
-      updateDoc,
-      deleteDoc,
-      onSnapshot,
-      serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+  <main>
+    <!-- MÜŞTERİ MENÜSÜ -->
+    <section id="view-menu">
+      <div class="row" style="margin-bottom: 14px;">
+        <div>
+          <label class="muted">Masa Seçimi:</label>
+          <select id="masa-sec">
+            <option value="Masa 1">Masa 1</option>
+            <option value="Masa 2">Masa 2</option>
+            <option value="Masa 3">Masa 3</option>
+            <option value="Masa 4">Masa 4</option>
+            <option value="Masa 5">Masa 5</option>
+            <option value="Masa 6">Masa 6</option>
+          </select>
+        </div>
+        <button class="btn ok" id="siparis-gonder-btn">Siparişi Mutfağa Gönder</button>
+      </div>
+      <div class="grid" id="menu-listesi"></div>
+    </section>
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyC2Huo9Ltu5-1_4ju1N_VkPVe5AdjSV5Lw",
-      authDomain: "bonibon-waffle.firebaseapp.com",
-      projectId: "bonibon-waffle",
-      storageBucket: "bonibon-waffle.firebasestorage.app",
-      messagingSenderId: "968236715296",
-      appId: "1:968236715296:web:6654a7f78277f9d3e5db45",
-      measurementId: "G-DMBL79MXTR"
+    <!-- MUTFAK EKRANI (KDS) -->
+    <section id="view-kds" class="hidden">
+      <h2>Mutfak Sipariş Ekranı</h2>
+      <div class="grid" id="kds-listesi"></div>
+    </section>
+
+    <!-- KASA EKRANI -->
+    <section id="view-kasa" class="hidden">
+      <div class="card row" style="margin-bottom: 14px;">
+        <div>
+          <strong>Tarih Seçimi (Geçmiş Günler Dahil)</strong>
+          <div class="muted" id="kasa-tarih-durum">Seçili günün cirosu ve ödemeleri görüntüleniyor.</div>
+        </div>
+        <div class="row">
+          <input type="date" id="kasa-tarih-secici" />
+          <button class="btn secondary" id="bugune-don-btn">Bugün</button>
+        </div>
+      </div>
+
+      <div class="kasa-ozet-grid">
+        <div class="ozet-kutu">
+          <div class="muted">Toplam Ciro</div>
+          <div class="ciro" id="gunluk-ciro-deger">0,00 ₺</div>
+          <div class="muted" id="gunluk-islem-sayisi">0 işlem</div>
+        </div>
+        <div class="ozet-kutu">
+          <div class="muted">Nakit Toplam</div>
+          <div class="ciro nakit" id="gunluk-nakit-deger">0,00 ₺</div>
+        </div>
+        <div class="ozet-kutu">
+          <div class="muted">Kredi Kartı Toplam</div>
+          <div class="ciro kart" id="gunluk-kart-deger">0,00 ₺</div>
+        </div>
+      </div>
+
+      <h3>Aktif Masalar (Ürün / Adet Düşme ve Ödeme)</h3>
+      <div class="grid" id="kasa-masalar" style="margin-bottom: 22px;"></div>
+
+      <div class="card">
+        <div class="row">
+          <h3 style="margin: 0;">Ödeme Geçmişi (Saat, Yöntem ve Tutar)</h3>
+          <span class="muted" id="gecmis-baslik-tarih"></span>
+        </div>
+        <div id="odeme-gecmisi" style="margin-top: 10px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script>
+    const PERSONEL_PIN = "1234"; // Kendi PIN kodunla değiştir
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyC2Huo9Ltu5-1_4ju1N_VkPVe5AdjSV5Lw",
+  authDomain: "bonibon-waffle.firebaseapp.com",
+  projectId: "bonibon-waffle",
+  storageBucket: "bonibon-waffle.firebasestorage.app",
+  messagingSenderId: "968236715296",
+  appId: "1:968236715296:web:6654a7f78277f9d3e5db45",
+  measurementId: "G-DMBL79MXTR"
+};
+
+    const URUNLER = [
+      { id: "waffle_klasik", ad: "Klasik Waffle", fiyat: 180 },
+      { id: "waffle_bonibon", ad: "Bonibon Waffle", fiyat: 220 },
+      { id: "waffle_cikolata", ad: "Çikolata Bombası Waffle", fiyat: 240 },
+      { id: "icecek_cay", ad: "Çay", fiyat: 30 },
+      { id: "icecek_limonata", ad: "Ev Yapımı Limonata", fiyat: 95 }
+    ];
+
+    let db = null;
+    let sepet = {};
+    let aktifMasaCache = {};
+    let seciliTarihRef = null;
+
+    function tarihAnahtari(d = new Date()) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const g = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${g}`;
+    }
+
+    function saatMetni(ts = Date.now()) {
+      return new Date(ts).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function paraFormat(tutar) {
+      return `${Number(tutar || 0).toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ₺`;
+    }
+
+    function personelYetkisiAc() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("panel") !== "personel") return;
+      const girilen = prompt("Personel PIN kodunu girin:");
+      if (girilen === PERSONEL_PIN) {
+        document.getElementById("tab-kds-btn").classList.remove("hidden");
+        document.getElementById("tab-kasa-btn").classList.remove("hidden");
+      }
+    }
+
+    function sekmeKur() {
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const hedef = btn.dataset.tab;
+          ["menu", "kds", "kasa"].forEach((id) => {
+            document.getElementById(`view-${id}`).classList.toggle("hidden", id !== hedef);
+          });
+        });
+      });
+    }
+
+    function menuCiz() {
+      const el = document.getElementById("menu-listesi");
+      el.innerHTML = URUNLER.map((u) => {
+        const adet = sepet[u.id] || 0;
+        return `
+          <div class="card">
+            <div class="row"><strong>${u.ad}</strong><span>${u.fiyat} ₺</span></div>
+            <div class="row" style="margin-top: 12px;">
+              <div class="adet-box">
+                <button onclick="sepetDegistir('${u.id}', -1)">−</button>
+                <span>${adet}</span>
+                <button onclick="sepetDegistir('${u.id}', 1)">+</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.sepetDegistir = function(id, delta) {
+      const yeni = (sepet[id] || 0) + delta;
+      if (yeni <= 0) delete sepet[id];
+      else sepet[id] = yeni;
+      menuCiz();
     };
 
-    const STAFF_PIN = "1234";
-    const PIN_STORAGE_KEY = "bonibon_staff_unlocked_v1";
+    async function siparisGonder() {
+      const masa = document.getElementById("masa-sec").value;
+      const kalemler = Object.entries(sepet);
+      if (!kalemler.length) return alert("Önce ürün seçin.");
 
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
+      const mevcutMasa = aktifMasaCache[encodeURIComponent(masa)] || { masaAdi: masa, urunler: {} };
+      const guncelUrunler = { ...(mevcutMasa.urunler || {}) };
 
-    const DEFAULT_MENU = [
-      {
-        name: "Bonibon Klasik Waffle",
-        category: "İmza Wafflelar",
-        price: 210,
-        description: "Belçika hamuru, sütlü ve bitter çikolata, bonibon, çilek, muz",
-        available: true,
-        customizable: true
-      },
-      {
-        name: "Antep Fıstıklı Çikolata Bomba",
-        category: "İmza Wafflelar",
-        price: 245,
-        description: "Antep fıstığı kreması, kavrulmuş kırık fıstık, beyaz çikolata, frambuaz",
-        available: true,
-        customizable: true
-      },
-      {
-        name: "Lotus & Karamel Rüyası",
-        category: "İmza Wafflelar",
-        price: 235,
-        description: "Lotus Biscoff kreması, tuzlu karamel, karamelize bisküvi, muz",
-        available: true,
-        customizable: true
-      },
-      {
-        name: "Kendi Waffle'ını Yap",
-        category: "Özel Yapım",
-        price: 195,
-        description: "Taban fiyat: Çikolata sosları, taze meyveler ve şekerlemelerle kendi seçimin",
-        available: true,
-        customizable: true
-      },
-      {
-        name: "Çilekli Milkshake",
-        category: "İçecekler",
-        price: 145,
-        description: "Taze çilek, vanilyalı dondurma, soğuk süt",
-        available: true,
-        customizable: false
-      },
-      {
-        name: "Ice Latte",
-        category: "İçecekler",
-        price: 120,
-        description: "Çift shot espresso, buz, soğuk süt",
-        available: true,
-        customizable: false
-      },
-      {
-        name: "Sıcak Çikolata",
-        category: "İçecekler",
-        price: 115,
-        description: "Gerçek çikolata, kadifemsi süt köpüğü",
-        available: true,
-        customizable: false
-      }
-    ];
-
-    const TOPPINGS = [
-      { id: "bonibon", label: "Bonibon", extra: 25 },
-      { id: "cilek", label: "Taze Çilek", extra: 30 },
-      { id: "muz", label: "Muz", extra: 20 },
-      { id: "antep", label: "Antep Fıstığı", extra: 45 },
-      { id: "lotus", label: "Lotus Sos & Bisküvi", extra: 35 },
-      { id: "beyaz-cik", label: "Beyaz Çikolata", extra: 25 },
-      { id: "karamel", label: "Karamel Sos", extra: 20 },
-      { id: "hindistan", label: "Hindistan Cevizi", extra: 15 }
-    ];
-
-    function playChime() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        const ctx = new AudioCtx();
-        const notes = [587.33, 880];
-        notes.forEach((freq, idx) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "triangle";
-          osc.frequency.value = freq;
-          gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.16);
-          gain.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + idx * 0.16 + 0.03);
-          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + idx * 0.16 + 0.35);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(ctx.currentTime + idx * 0.16);
-          osc.stop(ctx.currentTime + idx * 0.16 + 0.36);
-        });
-      } catch (_) {}
-    }
-
-    function formatTL(val) {
-      return `₺${Number(val || 0).toLocaleString("tr-TR")}`;
-    }
-
-    function App() {
-      const { initialTable, isStaffPanelAllowed } = useMemo(() => {
-        const params = new URLSearchParams(window.location.search);
-        const m = parseInt(params.get("masa") || "1", 10);
-        const panelParam = (params.get("panel") || "").toLowerCase();
-        return {
-          initialTable: Number.isFinite(m) && m > 0 ? m : 1,
-          isStaffPanelAllowed: panelParam === "personel"
-        };
-      }, []);
-
-      const [activeRole, setActiveRole] = useState("musteri");
-      const [staffUnlocked, setStaffUnlocked] = useState(() => {
-        try {
-          return sessionStorage.getItem(PIN_STORAGE_KEY) === "1";
-        } catch (_) {
-          return false;
-        }
+      kalemler.forEach(([id, adet]) => {
+        const urun = URUNLER.find((x) => x.id === id);
+        if (!urun) return;
+        const onceki = guncelUrunler[id]?.adet || 0;
+        guncelUrunler[id] = { ad: urun.ad, fiyat: urun.fiyat, adet: onceki + adet };
       });
-      const [pinModalRole, setPinModalRole] = useState(null);
-      const [pinInput, setPinInput] = useState("");
-      const [pinError, setPinError] = useState("");
 
-      const [tableNo, setTableNo] = useState(initialTable);
-      const [menuItems, setMenuItems] = useState([]);
-      const [orders, setOrders] = useState([]);
-      const [selectedCategory, setSelectedCategory] = useState("Tümü");
-      const [cart, setCart] = useState([]);
-      const [cartOpen, setCartOpen] = useState(false);
-      const [orderNote, setOrderNote] = useState("");
-      const [submitting, setSubmitting] = useState(false);
-      const [feedback, setFeedback] = useState("");
-      const [dbError, setDbError] = useState("");
+      const yeniToplam = Object.values(guncelUrunler).reduce((s, x) => s + x.fiyat * x.adet, 0);
 
-      const [customizingItem, setCustomizingItem] = useState(null);
-      const [selectedToppings, setSelectedToppings] = useState([]);
-
-      const [newName, setNewName] = useState("");
-      const [newCategory, setNewCategory] = useState("İmza Wafflelar");
-      const [newPrice, setNewPrice] = useState("");
-      const [newDesc, setNewDesc] = useState("");
-
-      const [soundEnabled, setSoundEnabled] = useState(true);
-      const [knownPendingIds, setKnownPendingIds] = useState(null);
-
-      useEffect(() => {
-        if (!isStaffPanelAllowed && activeRole !== "musteri") {
-          setActiveRole("musteri");
-        }
-      }, [isStaffPanelAllowed, activeRole]);
-
-      useEffect(() => {
-        const unsubMenu = onSnapshot(
-          collection(db, "bonibon_menu"),
-          (snap) => {
-            setDbError("");
-            const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-            list.sort((a, b) => (a.name || "").localeCompare(b.name || "", "tr"));
-            setMenuItems(list);
-          },
-          (err) => {
-            setDbError(`Veritabanı bağlantı/izin hatası: ${err.message}`);
-          }
-        );
-
-        const unsubOrders = onSnapshot(
-          collection(db, "bonibon_orders"),
-          (snap) => {
-            const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-            list.sort((a, b) => {
-              const ta = a.createdAt?.toMillis ? a.createdAt.toMillis() : (a.createdAtMs || 0);
-              const tb = b.createdAt?.toMillis ? b.createdAt.toMillis() : (b.createdAtMs || 0);
-              return tb - ta;
-            });
-            setOrders(list);
-          },
-          (err) => {
-            setDbError(`Sipariş akışı hatası: ${err.message}`);
-          }
-        );
-
-        return () => {
-          unsubMenu();
-          unsubOrders();
-        };
-      }, []);
-
-      useEffect(() => {
-        const pendingIds = orders
-          .filter((o) => o.status === "bekliyor")
-          .map((o) => o.id);
-
-        if (knownPendingIds === null) {
-          setKnownPendingIds(pendingIds);
-          return;
-        }
-
-        const hasNew = pendingIds.some((id) => !knownPendingIds.includes(id));
-        if (hasNew && soundEnabled) {
-          playChime();
-        }
-        setKnownPendingIds(pendingIds);
-      }, [orders, soundEnabled]);
-
-      const handleRoleSelect = (role) => {
-        if (role === "musteri") {
-          setActiveRole("musteri");
-          return;
-        }
-        if (!isStaffPanelAllowed) return;
-        if (staffUnlocked) {
-          setActiveRole(role);
-          return;
-        }
-        setPinModalRole(role);
-        setPinInput("");
-        setPinError("");
-      };
-
-      const handlePinSubmit = (e) => {
-        e.preventDefault();
-        if (pinInput.trim() === STAFF_PIN) {
-          setStaffUnlocked(true);
-          try {
-            sessionStorage.setItem(PIN_STORAGE_KEY, "1");
-          } catch (_) {}
-          const targetRole = pinModalRole || "mutfak";
-          setPinModalRole(null);
-          setPinInput("");
-          setPinError("");
-          setActiveRole(targetRole);
-        } else {
-          setPinError("Hatalı PIN kodu.");
-        }
-      };
-
-      const lockStaffTabs = () => {
-        setStaffUnlocked(false);
-        try {
-          sessionStorage.removeItem(PIN_STORAGE_KEY);
-        } catch (_) {}
-        if (activeRole !== "musteri") {
-          setActiveRole("musteri");
-        }
-      };
-
-      const seedDefaultMenu = async () => {
-        for (const item of DEFAULT_MENU) {
-          await addDoc(collection(db, "bonibon_menu"), item);
-        }
-        setFeedback("Örnek menü yüklendi.");
-        setTimeout(() => setFeedback(""), 3000);
-      };
-
-      const categories = useMemo(() => {
-        const cats = Array.from(new Set(menuItems.map((m) => m.category).filter(Boolean)));
-        return ["Tümü", ...cats];
-      }, [menuItems]);
-
-      const groupedSections = useMemo(() => {
-        const base =
-          selectedCategory === "Tümü"
-            ? menuItems
-            : menuItems.filter((m) => m.category === selectedCategory);
-        const map = new Map();
-        for (const item of base) {
-          const cat = item.category || "Menü";
-          if (!map.has(cat)) map.set(cat, []);
-          map.get(cat).push(item);
-        }
-        return Array.from(map.entries());
-      }, [menuItems, selectedCategory]);
-
-      const openCustomize = (item) => {
-        setCustomizingItem(item);
-        setSelectedToppings([]);
-      };
-
-      const toggleTopping = (id) => {
-        setSelectedToppings((prev) =>
-          prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
-        );
-      };
-
-      const confirmCustomizedItem = () => {
-        if (!customizingItem) return;
-        const chosen = TOPPINGS.filter((t) => selectedToppings.includes(t.id));
-        const extraTotal = chosen.reduce((sum, t) => sum + t.extra, 0);
-        const unitPrice = Number(customizingItem.price) + extraTotal;
-        const toppingNames = chosen.map((t) => t.label);
-        const cartKey = `${customizingItem.id}__${toppingNames.join(",")}`;
-
-        addToCart({
-          cartKey,
-          menuId: customizingItem.id,
-          name: customizingItem.name,
-          toppings: toppingNames,
-          unitPrice
+      if (db) {
+        await db.ref(`aktif_masalar/${encodeURIComponent(masa)}`).set({
+          masaAdi: masa,
+          urunler: guncelUrunler,
+          toplam: yeniToplam,
+          guncellendi: Date.now()
         });
-        setCustomizingItem(null);
-      };
-
-      const addToCart = (entry) => {
-        setCart((prev) => {
-          const existing = prev.find((i) => i.cartKey === entry.cartKey);
-          if (existing) {
-            return prev.map((i) =>
-              i.cartKey === entry.cartKey ? { ...i, qty: i.qty + 1 } : i
-            );
-          }
-          return [...prev, { ...entry, qty: 1 }];
+        await db.ref("kds_siparisler").push({
+          masa,
+          kalemler: kalemler.map(([id, adet]) => {
+            const u = URUNLER.find((x) => x.id === id);
+            return { ad: u.ad, adet };
+          }),
+          durum: "hazirlaniyor",
+          zaman: Date.now()
         });
-      };
+      }
 
-      const changeCartQty = (cartKey, delta) => {
-        setCart((prev) =>
-          prev
-            .map((i) => (i.cartKey === cartKey ? { ...i, qty: i.qty + delta } : i))
-            .filter((i) => i.qty > 0)
-        );
-      };
-
-      const cartCount = useMemo(
-        () => cart.reduce((sum, item) => sum + item.qty, 0),
-        [cart]
-      );
-
-      const cartTotal = useMemo(
-        () => cart.reduce((sum, item) => sum + item.unitPrice * item.qty, 0),
-        [cart]
-      );
-
-      const submitOrder = async () => {
-        if (cart.length === 0 || submitting) return;
-        setSubmitting(true);
-        try {
-          await addDoc(collection(db, "bonibon_orders"), {
-            tableNo: Number(tableNo) || 1,
-            items: cart,
-            note: orderNote.trim(),
-            total: cartTotal,
-            status: "bekliyor",
-            createdAt: serverTimestamp(),
-            createdAtMs: Date.now()
-          });
-          setCart([]);
-          setOrderNote("");
-          setCartOpen(false);
-          setFeedback(`Masa ${tableNo} siparişiniz mutfağa iletildi.`);
-          setTimeout(() => setFeedback(""), 4000);
-        } catch (_) {
-          setFeedback("Sipariş gönderilirken bir hata oluştu.");
-        } finally {
-          setSubmitting(false);
-        }
-      };
-
-      const updateOrderStatus = async (orderId, status) => {
-        await updateDoc(doc(db, "bonibon_orders", orderId), { status });
-      };
-
-      const tableOrders = useMemo(
-        () => orders.filter((o) => Number(o.tableNo) === Number(tableNo) && o.status !== "odendi"),
-        [orders, tableNo]
-      );
-
-      const activeKitchenOrders = useMemo(
-        () => orders.filter((o) => o.status === "bekliyor" || o.status === "hazirlaniyor"),
-        [orders]
-      );
-
-      const closeTableBill = async (tNo) => {
-        const targetOrders = orders.filter(
-          (o) => Number(o.tableNo) === Number(tNo) && o.status !== "odendi"
-        );
-        for (const o of targetOrders) {
-          await updateDoc(doc(db, "bonibon_orders", o.id), {
-            status: "odendi",
-            paidAtMs: Date.now()
-          });
-        }
-      };
-
-      const addMenuItem = async (e) => {
-        e.preventDefault();
-        if (!newName.trim() || !newPrice) return;
-        await addDoc(collection(db, "bonibon_menu"), {
-          name: newName.trim(),
-          category: newCategory.trim() || "İmza Wafflelar",
-          price: Number(newPrice),
-          description: newDesc.trim() || "Taze hazırlanan özel lezzet",
-          available: true,
-          customizable: newCategory.toLowerCase().includes("waffle")
-        });
-        setNewName("");
-        setNewPrice("");
-        setNewDesc("");
-      };
-
-      const toggleItemAvailability = async (item) => {
-        await updateDoc(doc(db, "bonibon_menu", item.id), {
-          available: !item.available
-        });
-      };
-
-      const deleteMenuItem = async (id) => {
-        await deleteDoc(doc(db, "bonibon_menu", id));
-      };
-
-      const paidRevenue = useMemo(
-        () =>
-          orders
-            .filter((o) => o.status === "odendi")
-            .reduce((sum, o) => sum + Number(o.total || 0), 0),
-        [orders]
-      );
-
-      const openRevenue = useMemo(
-        () =>
-          orders
-            .filter((o) => o.status !== "odendi")
-            .reduce((sum, o) => sum + Number(o.total || 0), 0),
-        [orders]
-      );
-
-      const statusLabel = (status) => {
-        switch (status) {
-          case "bekliyor":
-            return "Bekliyor";
-          case "hazirlaniyor":
-            return "Hazırlanıyor";
-          case "hazir":
-            return "Hazır";
-          default:
-            return "Ödendi";
-        }
-      };
-
-      return (
-        <div className="flex-1 flex flex-col items-center py-4 sm:py-8 px-2.5 sm:px-6">
-          {/* Personel Modu Üst Şeridi (Sadece ?panel=personel ile görünür) */}
-          {isStaffPanelAllowed && (
-            <div className="w-full max-w-4xl mb-4 bg-[#2e2b26] border border-[#4a453c] text-[#f6f1e6] rounded-lg px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span className="tracking-widest uppercase text-[#d9ceb8] font-semibold">
-                Personel Erişimi
-              </span>
-              <div className="flex items-center gap-1.5">
-                <button
-                  onClick={() => handleRoleSelect("musteri")}
-                  className={`px-3 py-1.5 rounded font-semibold transition ${
-                    activeRole === "musteri"
-                      ? "bg-[#f6f1e6] text-[#25221e]"
-                      : "text-[#d9ceb8] hover:bg-white/10"
-                  }`}
-                >
-                  Menü
-                </button>
-                <button
-                  onClick={() => handleRoleSelect("mutfak")}
-                  className={`px-3 py-1.5 rounded font-semibold transition flex items-center gap-1.5 ${
-                    activeRole === "mutfak"
-                      ? "bg-[#f6f1e6] text-[#25221e]"
-                      : "text-[#d9ceb8] hover:bg-white/10"
-                  }`}
-                >
-                  <span>{staffUnlocked ? "Mutfak" : "🔒 Mutfak"}</span>
-                  {activeKitchenOrders.length > 0 && (
-                    <span className="px-1.5 py-0.2 rounded-full bg-[#9e7838] text-white font-bold">
-                      {activeKitchenOrders.length}
-                    </span>
-                  )}
-                </button>
-                <button
-                  onClick={() => handleRoleSelect("kasa")}
-                  className={`px-3 py-1.5 rounded font-semibold transition ${
-                    activeRole === "kasa"
-                      ? "bg-[#f6f1e6] text-[#25221e]"
-                      : "text-[#d9ceb8] hover:bg-white/10"
-                  }`}
-                >
-                  {staffUnlocked ? "Kasa & Menü" : "🔒 Kasa & Menü"}
-                </button>
-                {staffUnlocked && (
-                  <button
-                    onClick={lockStaffTabs}
-                    className="ml-1 px-2.5 py-1.5 rounded bg-rose-900/70 hover:bg-rose-800 text-rose-100 font-semibold transition"
-                  >
-                    Kilitle
-                  </button>
-                )}
-              </div>
-            </div>
-          )}
-
-          {dbError && (
-            <div className="w-full max-w-3xl mb-4 bg-rose-900 text-rose-50 text-center py-2.5 px-4 text-xs font-medium rounded">
-              {dbError}
-            </div>
-          )}
-
-          {feedback && (
-            <div className="w-full max-w-3xl mb-4 bg-[#f6f1e6] text-[#25221e] border border-[#9e7838] text-center py-2.5 px-4 text-xs font-semibold tracking-wide rounded">
-              {feedback}
-            </div>
-          )}
-
-          {/* MÜŞTERİ MENÜSÜ — EDİTORYAL KAĞIT TASARIMI */}
-          {activeRole === "musteri" && (
-            <main className="menu-paper w-full max-w-3xl p-3 sm:p-5">
-              <div className="menu-inner-frame px-5 py-9 sm:px-14 sm:py-12 flex flex-col justify-between min-h-[78vh]">
-                <div>
-                  {/* Marka Başlığı */}
-                  <header className="text-center">
-                    <h1 className="font-editorial text-3xl sm:text-5xl tracking-[0.26em] sm:tracking-[0.34em] font-normal uppercase text-[#25221e]">
-                      BONIBON
-                    </h1>
-                    <p className="text-[10px] sm:text-[11px] tracking-[0.38em] uppercase text-[#756e63] mt-2">
-                      WAFFLE &amp; CAFE
-                    </p>
-                    <div className="w-10 h-[1px] bg-[#9e7838] mx-auto my-5 opacity-75" />
-                    <p className="text-[11px] tracking-[0.36em] uppercase font-semibold text-[#25221e]">
-                      MENÜ
-                    </p>
-                  </header>
-
-                  {/* Masa & Kategori & Sepet Barı */}
-                  <div className="mt-7 pb-4 border-b border-[#e3d9c5] flex flex-wrap items-center justify-between gap-3 text-xs">
-                    <div className="flex items-center gap-2 text-[#756e63]">
-                      <span className="uppercase tracking-widest text-[10px]">Masa</span>
-                      <select
-                        value={tableNo}
-                        onChange={(e) => setTableNo(Number(e.target.value))}
-                        className="bg-transparent border-b border-[#b8aa92] pb-0.5 font-semibold text-[#25221e] focus:outline-none"
-                      >
-                        {Array.from({ length: 12 }, (_, idx) => idx + 1).map((n) => (
-                          <option key={n} value={n} className="bg-[#f6f1e6]">
-                            {n}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div className="flex items-center flex-wrap gap-3">
-                      {categories.map((cat) => (
-                        <button
-                          key={cat}
-                          onClick={() => setSelectedCategory(cat)}
-                          className={`pb-0.5 transition text-xs ${
-                            selectedCategory === cat
-                              ? "text-[#9e7838] border-b border-[#9e7838] font-semibold"
-                              : "text-[#756e63] hover:text-[#25221e]"
-                          }`}
-                        >
-                          {cat}
-                        </button>
-                      ))}
-                    </div>
-
-                    <button
-                      onClick={() => setCartOpen(true)}
-                      className="text-xs font-semibold tracking-wide text-[#25221e] hover:text-[#9e7838] transition flex items-center gap-1.5"
-                    >
-                      <span>Sepet ({cartCount})</span>
-                      {cartTotal > 0 && (
-                        <span className="text-[#9e7838]">· {formatTL(cartTotal)}</span>
-                      )}
-                    </button>
-                  </div>
-
-                  {/* Masanın Aktif Siparişleri */}
-                  {tableOrders.length > 0 && (
-                    <div className="mt-6 py-3 px-4 border border-[#dfd4be] bg-[#f9f5ec]">
-                      <p className="text-[10px] uppercase tracking-[0.25em] text-[#9e7838] font-semibold mb-2">
-                        Masa {tableNo} · Aktif Siparişler
-                      </p>
-                      <div className="space-y-1.5">
-                        {tableOrders.map((o) => (
-                          <div
-                            key={o.id}
-                            className="flex items-center justify-between gap-2 text-xs text-[#25221e]"
-                          >
-                            <span className="truncate">
-                              {o.items?.map((i) => `${i.qty}x ${i.name}`).join(", ")}
-                            </span>
-                            <span className="italic text-[#756e63] shrink-0">
-                              {statusLabel(o.status)} · {formatTL(o.total)}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Menü Bölümleri */}
-                  {groupedSections.length === 0 ? (
-                    <div className="py-14 text-center space-y-3">
-                      <p className="font-editorial italic text-xl text-[#756e63]">
-                        Menü listesi henüz eklenmedi.
-                      </p>
-                      {isStaffPanelAllowed && (
-                        <button
-                          onClick={seedDefaultMenu}
-                          className="text-xs uppercase tracking-widest border-b border-[#9e7838] text-[#9e7838] pb-1 font-semibold"
-                        >
-                          Örnek Menüyü Yükle
-                        </button>
-                      )}
-                    </div>
-                  ) : (
-                    <div className="mt-8 space-y-9">
-                      {groupedSections.map(([categoryTitle, items]) => (
-                        <section key={categoryTitle}>
-                          <h2 className="font-editorial text-center text-2xl sm:text-[26px] font-normal text-[#9e7838] mb-5">
-                            {categoryTitle}
-                          </h2>
-
-                          <div className="space-y-5">
-                            {items.map((item) => (
-                              <div
-                                key={item.id}
-                                className={!item.available ? "opacity-50" : ""}
-                              >
-                                <div className="flex items-baseline justify-between">
-                                  <span className="text-sm sm:text-[15px] font-semibold text-[#25221e]">
-                                    {item.name}
-                                  </span>
-                                  <span className="leader-line" />
-                                  <span className="text-sm sm:text-[15px] font-medium text-[#25221e] tabular-nums">
-                                    {formatTL(item.price)}
-                                  </span>
-                                </div>
-
-                                <div className="mt-1 flex items-end justify-between gap-3">
-                                  <p className="text-xs text-[#756e63] leading-relaxed">
-                                    {item.description}
-                                  </p>
-
-                                  <div className="flex items-center gap-3 shrink-0 text-[11px]">
-                                    {!item.available ? (
-                                      <span className="italic text-[#756e63]">Tükendi</span>
-                                    ) : (
-                                      <>
-                                        {item.customizable && (
-                                          <button
-                                            onClick={() => openCustomize(item)}
-                                            className="text-[#756e63] hover:text-[#25221e] underline underline-offset-4 transition"
-                                          >
-                                            Malzeme Seç
-                                          </button>
-                                        )}
-                                        <button
-                                          onClick={() =>
-                                            addToCart({
-                                              cartKey: item.id,
-                                              menuId: item.id,
-                                              name: item.name,
-                                              toppings: [],
-                                              unitPrice: Number(item.price)
-                                            })
-                                          }
-                                          className="font-semibold text-[#9e7838] hover:text-[#25221e] transition"
-                                        >
-                                          + Ekle
-                                        </button>
-                                      </>
-                                    )}
-                                  </div>
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                        </section>
-                      ))}
-                    </div>
-                  )}
-                </div>
-
-                {/* Alt KDV ve Sayfa Altlığı */}
-                <footer className="mt-12 pt-5 text-center space-y-1">
-                  <p className="text-[11px] text-[#756e63]">
-                    Fiyatlarımıza KDV dahildir.
-                  </p>
-                  <p className="text-[10px] tracking-widest text-[#9a9182]">
-                    BONIBON WAFFLE &amp; CAFE
-                  </p>
-                </footer>
-              </div>
-            </main>
-          )}
-
-          {/* SEPET MODALI */}
-          {cartOpen && (
-            <div className="fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4">
-              <div className="bg-[#f6f1e6] text-[#25221e] border border-[#d9ceb8] max-w-md w-full p-6 space-y-4 shadow-2xl">
-                <div className="flex items-center justify-between border-b border-[#dfd4be] pb-3">
-                  <div>
-                    <h3 className="font-editorial text-2xl">Sepet · Masa {tableNo}</h3>
-                    <p className="text-xs text-[#756e63]">{cartCount} ürün seçildi</p>
-                  </div>
-                  <button
-                    onClick={() => setCartOpen(false)}
-                    className="text-[#756e63] hover:text-[#25221e] text-lg px-2"
-                  >
-                    ✕
-                  </button>
-                </div>
-
-                {cart.length === 0 ? (
-                  <p className="text-sm italic text-[#756e63] py-6 text-center">
-                    Sepetiniz şu an boş.
-                  </p>
-                ) : (
-                  <div className="space-y-3 max-h-64 overflow-y-auto pr-1">
-                    {cart.map((item) => (
-                      <div
-                        key={item.cartKey}
-                        className="flex items-start justify-between gap-2 pb-2.5 border-b border-[#e8dfc9]"
-                      >
-                        <div className="text-xs sm:text-sm">
-                          <p className="font-semibold">{item.name}</p>
-                          {item.toppings?.length > 0 && (
-                            <p className="text-[11px] italic text-[#9e7838]">
-                              {item.toppings.join(", ")}
-                            </p>
-                          )}
-                          <p className="text-xs text-[#756e63] mt-0.5">
-                            {formatTL(item.unitPrice * item.qty)}
-                          </p>
-                        </div>
-
-                        <div className="flex items-center gap-2">
-                          <button
-                            onClick={() => changeCartQty(item.cartKey, -1)}
-                            className="w-6 h-6 border border-[#c8bca4] text-xs font-bold"
-                          >
-                            -
-                          </button>
-                          <span className="w-4 text-center text-xs font-semibold">{item.qty}</span>
-                          <button
-                            onClick={() => changeCartQty(item.cartKey, 1)}
-                            className="w-6 h-6 border border-[#25221e] bg-[#25221e] text-[#f6f1e6] text-xs font-bold"
-                          >
-                            +
-                          </button>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                <div>
-                  <label className="block text-[11px] uppercase tracking-wider text-[#756e63] mb-1">
-                    Sipariş Notu
-                  </label>
-                  <input
-                    type="text"
-                    value={orderNote}
-                    onChange={(e) => setOrderNote(e.target.value)}
-                    placeholder="Örn: Hamuru çıtır olsun"
-                    className="w-full bg-transparent border-b border-[#b8aa92] py-1.5 text-sm focus:outline-none focus:border-[#9e7838]"
-                  />
-                </div>
-
-                <div className="flex items-center justify-between pt-2 border-t border-[#dfd4be]">
-                  <span className="text-xs uppercase tracking-widest text-[#756e63]">Toplam</span>
-                  <span className="font-editorial text-2xl font-semibold">
-                    {formatTL(cartTotal)}
-                  </span>
-                </div>
-
-                <button
-                  disabled={cart.length === 0 || submitting}
-                  onClick={submitOrder}
-                  className="w-full py-2.5 bg-[#25221e] hover:bg-[#3a352f] disabled:opacity-40 text-[#f6f1e6] text-xs uppercase tracking-[0.2em] font-semibold transition"
-                >
-                  {submitting ? "Gönderiliyor..." : "Siparişi Gönder"}
-                </button>
-              </div>
-            </div>
-          )}
-
-          {/* MUTFAK EKRANI (?panel=personel) */}
-          {isStaffPanelAllowed && activeRole === "mutfak" && staffUnlocked && (
-            <main className="menu-paper w-full max-w-5xl p-3 sm:p-5">
-              <div className="menu-inner-frame p-5 sm:p-8 space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#dfd4be] pb-4">
-                  <div>
-                    <h2 className="font-editorial text-3xl text-[#25221e]">Mutfak Ekranı</h2>
-                    <p className="text-xs text-[#756e63]">Yeni siparişler anlık listelenir</p>
-                  </div>
-                  <button
-                    onClick={() => {
-                      setSoundEnabled((s) => !s);
-                      playChime();
-                    }}
-                    className="px-3.5 py-1.5 border border-[#9e7838] text-xs font-semibold text-[#9e7838]"
-                  >
-                    {soundEnabled ? "Ses: Açık (Test)" : "Ses: Kapalı"}
-                  </button>
-                </div>
-
-                {activeKitchenOrders.length === 0 ? (
-                  <p className="font-editorial italic text-xl text-center text-[#756e63] py-10">
-                    Bekleyen sipariş bulunmuyor.
-                  </p>
-                ) : (
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {activeKitchenOrders.map((order) => (
-                      <div
-                        key={order.id}
-                        className="border border-[#cbbda3] bg-[#faf7f0] p-4 flex flex-col justify-between gap-4"
-                      >
-                        <div className="space-y-2.5">
-                          <div className="flex items-center justify-between border-b border-[#e5dcc9] pb-2">
-                            <span className="font-editorial text-2xl font-semibold">
-                              Masa {order.tableNo}
-                            </span>
-                            <span className="text-[11px] uppercase tracking-widest text-[#9e7838] font-semibold">
-                              {statusLabel(order.status)}
-                            </span>
-                          </div>
-
-                          <ul className="space-y-1.5 text-sm">
-                            {order.items?.map((it, idx) => (
-                              <li key={idx}>
-                                <span className="font-semibold">
-                                  {it.qty}x {it.name}
-                                </span>
-                                {it.toppings?.length > 0 && (
-                                  <p className="text-xs italic text-[#756e63] pl-3">
-                                    {it.toppings.join(", ")}
-                                  </p>
-                                )}
-                              </li>
-                            ))}
-                          </ul>
-
-                          {order.note && (
-                            <p className="text-xs italic text-[#25221e] bg-[#efe7d5] p-2">
-                              Not: {order.note}
-                            </p>
-                          )}
-                        </div>
-
-                        <div className="flex gap-2 pt-2">
-                          {order.status === "bekliyor" && (
-                            <button
-                              onClick={() => updateOrderStatus(order.id, "hazirlaniyor")}
-                              className="flex-1 py-2 border border-[#25221e] text-xs font-semibold hover:bg-[#25221e] hover:text-[#f6f1e6] transition"
-                            >
-                              Hazırlanıyor
-                            </button>
-                          )}
-                          <button
-                            onClick={() => updateOrderStatus(order.id, "hazir")}
-                            className="flex-1 py-2 bg-[#25221e] text-[#f6f1e6] text-xs font-semibold hover:bg-[#3d3830] transition"
-                          >
-                            Hazırlandı
-                          </button>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </main>
-          )}
-
-          {/* KASA & MENÜ YÖNETİMİ (?panel=personel) */}
-          {isStaffPanelAllowed && activeRole === "kasa" && staffUnlocked && (
-            <main className="menu-paper w-full max-w-5xl p-3 sm:p-5">
-              <div className="menu-inner-frame p-5 sm:p-8 space-y-8">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-b border-[#dfd4be] pb-6">
-                  <div className="border border-[#dfd4be] p-4 bg-[#faf7f0]">
-                    <p className="text-[11px] uppercase tracking-widest text-[#756e63]">
-                      Açık Masalar
-                    </p>
-                    <p className="font-editorial text-3xl font-semibold text-[#9e7838] mt-1">
-                      {formatTL(openRevenue)}
-                    </p>
-                  </div>
-                  <div className="border border-[#dfd4be] p-4 bg-[#faf7f0]">
-                    <p className="text-[11px] uppercase tracking-widest text-[#756e63]">
-                      Tahsil Edilen Ciro
-                    </p>
-                    <p className="font-editorial text-3xl font-semibold text-[#25221e] mt-1">
-                      {formatTL(paidRevenue)}
-                    </p>
-                  </div>
-                </div>
-
-                <section className="space-y-3">
-                  <h2 className="font-editorial text-2xl text-[#9e7838]">Masa Hesapları</h2>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-                    {Array.from({ length: 12 }, (_, idx) => idx + 1).map((tNo) => {
-                      const activeForTable = orders.filter(
-                        (o) => Number(o.tableNo) === tNo && o.status !== "odendi"
-                      );
-                      const totalForTable = activeForTable.reduce(
-                        (s, o) => s + Number(o.total || 0),
-                        0
-                      );
-                      const isOccupied = activeForTable.length > 0;
-
-                      return (
-                        <div
-                          key={tNo}
-                          className={`border p-3.5 flex flex-col justify-between gap-2.5 ${
-                            isOccupied
-                              ? "border-[#9e7838] bg-[#faf6ec]"
-                              : "border-[#e3d9c5] opacity-75"
-                          }`}
-                        >
-                          <div className="flex items-center justify-between text-xs">
-                            <span className="font-editorial text-lg font-semibold">
-                              Masa {tNo}
-                            </span>
-                            <span className="italic text-[#756e63]">
-                              {isOccupied ? "Dolu" : "Boş"}
-                            </span>
-                          </div>
-                          <p className="text-sm font-semibold tabular-nums">
-                            {formatTL(totalForTable)}
-                          </p>
-                          {isOccupied && (
-                            <button
-                              onClick={() => closeTableBill(tNo)}
-                              className="w-full py-1.5 bg-[#25221e] text-[#f6f1e6] text-[11px] uppercase tracking-wider font-semibold"
-                            >
-                              Hesabı Kapat
-                            </button>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                </section>
-
-                <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-4 border-t border-[#dfd4be]">
-                  <form onSubmit={addMenuItem} className="lg:col-span-5 space-y-3">
-                    <h3 className="font-editorial text-2xl text-[#9e7838]">Yeni Ürün Ekle</h3>
-                    <input
-                      type="text"
-                      required
-                      value={newName}
-                      onChange={(e) => setNewName(e.target.value)}
-                      placeholder="Ürün adı"
-                      className="w-full bg-transparent border-b border-[#b8aa92] py-1.5 text-sm focus:outline-none"
-                    />
-                    <div className="grid grid-cols-2 gap-3">
-                      <input
-                        type="text"
-                        value={newCategory}
-                        onChange={(e) => setNewCategory(e.target.value)}
-                        placeholder="Kategori"
-                        className="w-full bg-transparent border-b border-[#b8aa92] py-1.5 text-sm focus:outline-none"
-                      />
-                      <input
-                        type="number"
-                        required
-                        min="1"
-                        value={newPrice}
-                        onChange={(e) => setNewPrice(e.target.value)}
-                        placeholder="Fiyat (TL)"
-                        className="w-full bg-transparent border-b border-[#b8aa92] py-1.5 text-sm focus:outline-none"
-                      />
-                    </div>
-                    <input
-                      type="text"
-                      value={newDesc}
-                      onChange={(e) => setNewDesc(e.target.value)}
-                      placeholder="Malzeme / açıklama satırı"
-                      className="w-full bg-transparent border-b border-[#b8aa92] py-1.5 text-sm focus:outline-none"
-                    />
-                    <button
-                      type="submit"
-                      className="w-full py-2.5 bg-[#25221e] text-[#f6f1e6] text-xs uppercase tracking-widest font-semibold mt-2"
-                    >
-                      Ürünü Kaydet
-                    </button>
-                  </form>
-
-                  <div className="lg:col-span-7 space-y-2">
-                    <div className="flex items-center justify-between">
-                      <h3 className="font-editorial text-2xl text-[#9e7838]">
-                        Menü ({menuItems.length})
-                      </h3>
-                      {menuItems.length === 0 && (
-                        <button
-                          onClick={seedDefaultMenu}
-                          className="text-xs underline text-[#9e7838]"
-                        >
-                          Örnek Menüyü Yükle
-                        </button>
-                      )}
-                    </div>
-                    <div className="divide-y divide-[#e5dcc9]">
-                      {menuItems.map((item) => (
-                        <div
-                          key={item.id}
-                          className="py-2.5 flex items-center justify-between gap-2 text-xs"
-                        >
-                          <div>
-                            <p className="font-semibold text-sm">{item.name}</p>
-                            <p className="text-[#756e63]">
-                              {item.category} · {formatTL(item.price)}
-                            </p>
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <button
-                              onClick={() => toggleItemAvailability(item)}
-                              className="px-2.5 py-1 border border-[#c8bca4] font-semibold"
-                            >
-                              {item.available ? "Stokta" : "Tükendi"}
-                            </button>
-                            <button
-                              onClick={() => deleteMenuItem(item.id)}
-                              className="px-2 py-1 text-[#756e63] hover:text-rose-800"
-                            >
-                              Sil
-                            </button>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </section>
-              </div>
-            </main>
-          )}
-
-          {/* PIN MODALI */}
-          {isStaffPanelAllowed && pinModalRole && (
-            <div className="fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4">
-              <form
-                onSubmit={handlePinSubmit}
-                className="bg-[#f6f1e6] text-[#25221e] border border-[#d9ceb8] max-w-xs w-full p-6 space-y-4 shadow-2xl"
-              >
-                <div className="flex items-center justify-between border-b border-[#dfd4be] pb-2">
-                  <h3 className="font-editorial text-2xl">Personel PIN</h3>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setPinModalRole(null);
-                      setPinInput("");
-                      setPinError("");
-                    }}
-                    className="text-[#756e63] text-base px-1"
-                  >
-                    ✕
-                  </button>
-                </div>
-                <input
-                  type="password"
-                  inputMode="numeric"
-                  autoFocus
-                  required
-                  value={pinInput}
-                  onChange={(e) => {
-                    setPinInput(e.target.value);
-                    setPinError("");
-                  }}
-                  placeholder="PIN (1234)"
-                  className="w-full bg-transparent border-b border-[#b8aa92] py-2 text-sm tracking-[0.3em] font-semibold focus:outline-none"
-                />
-                {pinError && <p className="text-xs text-rose-800 font-semibold">{pinError}</p>}
-                <button
-                  type="submit"
-                  className="w-full py-2 bg-[#25221e] text-[#f6f1e6] text-xs uppercase tracking-widest font-semibold"
-                >
-                  Giriş
-                </button>
-              </form>
-            </div>
-          )}
-
-          {/* MALZEME SEÇİM MODALI */}
-          {customizingItem && (
-            <div className="fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4">
-              <div className="bg-[#f6f1e6] text-[#25221e] border border-[#d9ceb8] max-w-md w-full p-6 space-y-4 shadow-2xl">
-                <div className="flex items-center justify-between border-b border-[#dfd4be] pb-3">
-                  <div>
-                    <h3 className="font-editorial text-2xl">{customizingItem.name}</h3>
-                    <p className="text-xs text-[#756e63]">Ekstra malzeme seçimi</p>
-                  </div>
-                  <button
-                    onClick={() => setCustomizingItem(null)}
-                    className="text-[#756e63] text-lg px-2"
-                  >
-                    ✕
-                  </button>
-                </div>
-
-                <div className="space-y-2 max-h-60 overflow-y-auto">
-                  {TOPPINGS.map((t) => {
-                    const checked = selectedToppings.includes(t.id);
-                    return (
-                      <label
-                        key={t.id}
-                        className="flex items-center justify-between py-2 border-b border-[#e8dfc9] cursor-pointer text-xs sm:text-sm"
-                      >
-                        <span className="flex items-center gap-2.5">
-                          <input
-                            type="checkbox"
-                            checked={checked}
-                            onChange={() => toggleTopping(t.id)}
-                            className="accent-[#9e7838]"
-                          />
-                          <span className={checked ? "font-semibold" : ""}>{t.label}</span>
-                        </span>
-                        <span className="text-xs text-[#756e63] tabular-nums">+{t.extra} TL</span>
-                      </label>
-                    );
-                  })}
-                </div>
-
-                <button
-                  onClick={confirmCustomizedItem}
-                  className="w-full py-2.5 bg-[#25221e] text-[#f6f1e6] text-xs uppercase tracking-widest font-semibold"
-                >
-                  Ekle ·{" "}
-                  {formatTL(
-                    Number(customizingItem.price) +
-                      TOPPINGS.filter((t) => selectedToppings.includes(t.id)).reduce(
-                        (s, t) => s + t.extra,
-                        0
-                      )
-                  )}
-                </button>
-              </div>
-            </div>
-          )}
-        </div>
-      );
+      sepet = {};
+      menuCiz();
+      alert(`${masa} siparişi mutfağa ve kasaya iletildi.`);
     }
 
-    createRoot(document.getElementById("root")).render(<App />);
+    window.kasadanAdetDus = async function(masaKey, urunId) {
+      const masa = aktifMasaCache[masaKey];
+      if (!masa || !masa.urunler || !masa.urunler[urunId]) return;
+      const urun = masa.urunler[urunId];
+      if (!confirm(`${masa.masaAdi} için "${urun.ad}" 1 adet düşülsün mü?`)) return;
+
+      const kopya = { ...masa.urunler };
+      if (urun.adet <= 1) delete kopya[urunId];
+      else kopya[urunId] = { ...urun, adet: urun.adet - 1 };
+
+      const yeniToplam = Object.values(kopya).reduce((s, x) => s + x.fiyat * x.adet, 0);
+      if (db) {
+        if (Object.keys(kopya).length === 0) await db.ref(`aktif_masalar/${masaKey}`).remove();
+        else await db.ref(`aktif_masalar/${masaKey}`).update({ urunler: kopya, toplam: yeniToplam });
+      }
+    };
+
+    window.odemeAl = async function(masaKey, yontem) {
+      const masa = aktifMasaCache[masaKey];
+      if (!masa) return;
+      const urunler = masa.urunler || {};
+      const tutar = Object.values(urunler).reduce((s, x) => s + x.fiyat * x.adet, 0);
+      if (tutar <= 0) return;
+
+      const yontemEtiket = yontem === "kart" ? "Kredi Kartı" : "Nakit";
+      if (!confirm(`${masa.masaAdi} için ${paraFormat(tutar)} (${yontemEtiket}) ödeme alınsın mı?`)) return;
+
+      const gun = tarihAnahtari();
+      const simdi = Date.now();
+      const ozet = Object.values(urunler).map((x) => `${x.adet}x ${x.ad}`).join(", ");
+      const kayit = {
+        masa: masa.masaAdi,
+        tutar,
+        yontem,
+        saat: saatMetni(simdi),
+        timestamp: simdi,
+        icerik: ozet
+      };
+
+      if (db) {
+        await db.ref(`kasa_gecmisi/${gun}/islemler`).push(kayit);
+        await db.ref(`kasa_gecmisi/${gun}/toplam_ciro`).transaction((v) => (Number(v) || 0) + tutar);
+        const alan = yontem === "kart" ? "kart_toplam" : "nakit_toplam";
+        await db.ref(`kasa_gecmisi/${gun}/${alan}`).transaction((v) => (Number(v) || 0) + tutar);
+        await db.ref(`aktif_masalar/${masaKey}`).remove();
+      }
+    };
+
+    function kasaMasalariCiz() {
+      const el = document.getElementById("kasa-masalar");
+      const kayitlar = Object.entries(aktifMasaCache);
+      if (!kayitlar.length) {
+        el.innerHTML = `<div class="card muted">Açık masa yok.</div>`;
+        return;
+      }
+      el.innerHTML = kayitlar.map(([key, masa]) => {
+        const urunler = masa.urunler || {};
+        const toplam = Object.values(urunler).reduce((s, x) => s + x.fiyat * x.adet, 0);
+        const satirlar = Object.entries(urunler).map(([uid, u]) => `
+          <div class="row" style="margin: 6px 0;">
+            <span>${u.adet}x ${u.ad}</span>
+            <button class="btn secondary" onclick="kasadanAdetDus('${key}', '${uid}')">−1 Düş</button>
+          </div>
+        `).join("");
+        return `
+          <div class="card">
+            <div class="row"><strong>${masa.masaAdi}</strong><strong>${paraFormat(toplam)}</strong></div>
+            <div style="margin: 10px 0;">${satirlar}</div>
+            <div class="odeme-butonlar">
+              <button class="btn ok" onclick="odemeAl('${key}', 'nakit')">Nakit Öde</button>
+              <button class="btn kart" onclick="odemeAl('${key}', 'kart')">Kartla Öde</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function seciliTarihiDinle(gun) {
+      const bugun = tarihAnahtari();
+      document.getElementById("gecmis-baslik-tarih").textContent = gun;
+      document.getElementById("kasa-tarih-durum").textContent =
+        gun === bugun ? "Bugünün canlı kasa verileri görüntüleniyor." : `${gun} tarihli geçmiş kasa kaydı görüntüleniyor.`;
+
+      if (!db) return;
+      if (seciliTarihRef) seciliTarihRef.off();
+
+      seciliTarihRef = db.ref(`kasa_gecmisi/${gun}`);
+      seciliTarihRef.on("value", (snap) => {
+        const veri = snap.val() || { toplam_ciro: 0, nakit_toplam: 0, kart_toplam: 0, islemler: {} };
+        const liste = Object.values(veri.islemler || {}).sort((a, b) => b.timestamp - a.timestamp);
+
+        const nakitHesap = veri.nakit_toplam != null
+          ? veri.nakit_toplam
+          : liste.filter((x) => x.yontem !== "kart").reduce((s, x) => s + Number(x.tutar || 0), 0);
+        const kartHesap = veri.kart_toplam != null
+          ? veri.kart_toplam
+          : liste.filter((x) => x.yontem === "kart").reduce((s, x) => s + Number(x.tutar || 0), 0);
+
+        document.getElementById("gunluk-ciro-deger").textContent = paraFormat(veri.toplam_ciro || 0);
+        document.getElementById("gunluk-nakit-deger").textContent = paraFormat(nakitHesap);
+        document.getElementById("gunluk-kart-deger").textContent = paraFormat(kartHesap);
+        document.getElementById("gunluk-islem-sayisi").textContent = `${liste.length} işlem`;
+
+        const hedef = document.getElementById("odeme-gecmisi");
+        if (!liste.length) {
+          hedef.innerHTML = `<p class="muted">${gun} tarihinde kayıtlı ödeme yok.</p>`;
+          return;
+        }
+        hedef.innerHTML = liste.map((i) => {
+          const kartMi = i.yontem === "kart";
+          return `
+            <div class="odeme-satir">
+              <div>
+                <strong>${i.masa}</strong>
+                <span class="rozet ${kartMi ? "kart" : "nakit"}">${kartMi ? "Kart" : "Nakit"}</span>
+                <span class="muted"> • ${i.saat}</span>
+                <div class="muted">${i.icerik || ""}</div>
+              </div>
+              <strong>${paraFormat(i.tutar)}</strong>
+            </div>
+          `;
+        }).join("");
+      });
+    }
+
+    function gunlukKasaDinle() {
+      const tarihInput = document.getElementById("kasa-tarih-secici");
+      const bugun = tarihAnahtari();
+      tarihInput.value = bugun;
+      seciliTarihiDinle(bugun);
+
+      tarihInput.addEventListener("change", (e) => {
+        if (e.target.value) seciliTarihiDinle(e.target.value);
+      });
+      document.getElementById("bugune-don-btn").addEventListener("click", () => {
+        const g = tarihAnahtari();
+        tarihInput.value = g;
+        seciliTarihiDinle(g);
+      });
+
+      if (!db) return;
+
+      db.ref("aktif_masalar").on("value", (snap) => {
+        aktifMasaCache = snap.val() || {};
+        kasaMasalariCiz();
+      });
+
+      db.ref("kds_siparisler").on("value", (snap) => {
+        const el = document.getElementById("kds-listesi");
+        const arr = Object.entries(snap.val() || {})
+          .filter(([, v]) => v.durum !== "tamamlandi")
+          .sort((a, b) => a[1].zaman - b[1].zaman);
+        if (!arr.length) {
+          el.innerHTML = `<div class="card muted">Bekleyen mutfak siparişi yok.</div>`;
+          return;
+        }
+        el.innerHTML = arr.map(([id, v]) => `
+          <div class="card">
+            <div class="row"><strong>${v.masa}</strong><span class="muted">${saatMetni(v.zaman)}</span></div>
+            <ul style="padding-left: 18px; margin: 8px 0;">
+              ${(v.kalemler || []).map((k) => `<li>${k.adet}x ${k.ad}</li>`).join("")}
+            </ul>
+            <button class="btn ok" onclick="kdsTamamla('${id}')">Hazır / Tamamlandı</button>
+          </div>
+        `).join("");
+      });
+    }
+
+    window.kdsTamamla = async function(id) {
+      if (db) await db.ref(`kds_siparisler/${id}`).update({ durum: "tamamlandi" });
+    };
+
+    sekmeKur();
+    personelYetkisiAc();
+    menuCiz();
+    document.getElementById("siparis-gonder-btn").addEventListener("click", siparisGonder);
+
+    if (firebaseConfig.apiKey !== "FIREBASE_API_KEY") {
+      firebase.initializeApp(firebaseConfig);
+      db = firebase.database();
+      gunlukKasaDinle();
+    } else {
+      const bugun = tarihAnahtari();
+      document.getElementById("kasa-tarih-secici").value = bugun;
+      document.getElementById("kasa-tarih-durum").textContent = `${bugun} (Firebase config girilmeli)`;
+    }
   </script>
 </body>
 </html>
